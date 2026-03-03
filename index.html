@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Aniversario Volkswagen</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #d4a017;
+    --gold-light: #f5d060;
+    --gold-dark: #6b4e00;
+    --rose: #c0392b;
+    --rose-light: #e74c3c;
+    --black: #030303;
+    --text: #c8a84b;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--black);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    cursor: default;
+  }
+
+  /* ── BACKGROUND ── */
+  .bg {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 100%, rgba(150,20,0,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 50% 50%, rgba(180,120,0,0.1) 0%, transparent 70%);
+  }
+
+  /* Dragon scale texture overlay */
+  .bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(60deg, rgba(255,255,255,0.012) 0px, transparent 1px, transparent 20px),
+      repeating-linear-gradient(-60deg, rgba(255,255,255,0.012) 0px, transparent 1px, transparent 20px);
+  }
+
+  /* ── STARS ── */
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  .star {
+    position: absolute; border-radius: 50%; background: #fff;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+    animation-delay: var(--dl); opacity: 0;
+  }
+  @keyframes twinkle { to { opacity: var(--o); } }
+
+  /* ── KI BEAMS ── */
+  .ki-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .ki-beam {
+    position: absolute; bottom: 0; width: 1px;
+    background: linear-gradient(to top, var(--gold) 0%, rgba(212,160,23,0.4) 60%, transparent 100%);
+    opacity: 0;
+    animation: kiBurst var(--d) ease-out infinite;
+    animation-delay: var(--dl);
+    transform-origin: bottom center;
+  }
+  @keyframes kiBurst {
+    0% { height: 0; opacity: 0; }
+    15% { opacity: 0.9; }
+    70% { opacity: 0.2; }
+    100% { height: 85vh; opacity: 0; }
+  }
+
+  /* ── EXPLOSION PARTICLES ── */
+  .exp-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+  .exp {
+    position: absolute;
+    border-radius: 50%;
+    animation: expFloat var(--d) ease-in-out infinite;
+    animation-delay: var(--dl);
+    opacity: 0;
+  }
+  @keyframes expFloat {
+    0% { transform: translate(0,0) scale(0.3); opacity: 0; }
+    30% { opacity: var(--o); }
+    100% { transform: translate(var(--tx), var(--ty)) scale(1.4); opacity: 0; }
+  }
+
+  /* ── SCAN LINE ── */
+  .scan {
+    position: fixed; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212,160,23,0.6), transparent);
+    animation: scan 8s linear infinite; z-index: 3; pointer-events: none;
+  }
+  @keyframes scan { from { top: -1px; } to { top: 100vh; } }
+
+  /* ── GROUND ── */
+  .ground {
+    position: fixed; bottom: 0; left: 0; right: 0; height: 80px;
+    background: linear-gradient(to top, #0a0500, #0d0800, transparent);
+    z-index: 4;
+    border-top: 1px solid rgba(212,160,23,0.15);
+  }
+  .ground::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--gold) 30%, var(--gold) 70%, transparent 100%);
+    animation: groundGlow 3s ease-in-out infinite alternate;
+  }
+  @keyframes groundGlow { from { opacity: 0.2; } to { opacity: 0.7; } }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    position: relative; z-index: 10;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 18px;
+    padding: 20px 20px 110px;
+    text-align: center; width: 100%;
+  }
+
+  .pre-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.7rem; letter-spacing: 10px;
+    color: var(--gold-dark); text-transform: uppercase;
+    animation: revealFade 1s ease both 0.1s; opacity: 0;
+  }
+  @keyframes revealFade { to { opacity: 1; } }
+
+  /* ── TITLE ── */
+  .title-block { animation: revealFade 1s ease both 0.3s; opacity: 0; }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 11vw, 7.5rem);
+    line-height: 0.85; letter-spacing: 5px;
+    color: transparent;
+    background: linear-gradient(180deg, #f8e070 0%, #d4a017 40%, #7a5000 100%);
+    -webkit-background-clip: text; background-clip: text;
+    filter: drop-shadow(0 0 50px rgba(212,160,23,0.5));
+  }
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.4rem, 4.5vw, 3rem);
+    letter-spacing: 18px;
+    color: transparent;
+    background: linear-gradient(180deg, #fff 0%, #c8a84b 100%);
+    -webkit-background-clip: text; background-clip: text;
+    margin-top: 2px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; max-width: 500px;
+    animation: revealFade 1s ease both 0.5s; opacity: 0;
+  }
+  .dline { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  .dline.r { background: linear-gradient(90deg, var(--gold), transparent); }
+  .dromb {
+    width: 8px; height: 8px; background: var(--gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 14px var(--gold);
+    animation: rpulse 1.8s ease-in-out infinite alternate;
+  }
+  .dromb.sm { width: 4px; height: 4px; opacity: 0.4; }
+  @keyframes rpulse { from { box-shadow: 0 0 6px var(--gold); } to { box-shadow: 0 0 22px var(--gold), 0 0 50px rgba(212,160,23,0.3); } }
+
+  /* ── BATTLE SCENE ── */
+  .battle-scene {
+    position: relative;
+    width: min(640px, 96vw); height: 200px;
+    animation: revealFade 1.2s ease both 0.6s; opacity: 0;
+  }
+
+  /* Impact flash */
+  .impact-flash {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .flash-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation: flashExpand 1.2s ease-out infinite;
+  }
+  .flash-ring:nth-child(1) { border-color: rgba(212,160,23,0.8); animation-delay: 0s; }
+  .flash-ring:nth-child(2) { border-color: rgba(192,57,43,0.6); animation-delay: 0.4s; }
+  .flash-ring:nth-child(3) { border-color: rgba(212,160,23,0.4); animation-delay: 0.8s; }
+  @keyframes flashExpand {
+    0% { width: 10px; height: 10px; opacity: 1; }
+    100% { width: 180px; height: 180px; opacity: 0; }
+  }
+
+  /* Speed lines radiating from center */
+  .speed-burst {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%,-50%);
+    width: 220px; height: 220px;
+    pointer-events: none;
+  }
+  .speed-burst line {
+    stroke: rgba(212,160,23,0.35);
+    stroke-width: 1;
+    animation: burstPulse 0.8s ease-in-out infinite alternate;
+  }
+  .speed-burst line:nth-child(even) { stroke: rgba(192,57,43,0.25); animation-delay: 0.4s; }
+  @keyframes burstPulse { from { opacity: 0.2; } to { opacity: 0.8; } }
+
+  /* Saiyans */
+  .saiyan {
+    position: absolute;
+    bottom: 10px;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  /* Goku Black — right side, attacking left */
+  .goku-black {
+    right: 10px;
+    animation: gokuFight 1.4s ease-in-out infinite;
+  }
+  @keyframes gokuFight {
+    0%   { transform: translateX(0) scaleX(-1); }
+    25%  { transform: translateX(-18px) scaleX(-1); }
+    50%  { transform: translateX(-10px) scaleX(-1) translateY(-6px); }
+    75%  { transform: translateX(-20px) scaleX(-1); }
+    100% { transform: translateX(0) scaleX(-1); }
+  }
+
+  /* Vegeta — left side, attacking right */
+  .vegeta {
+    left: 10px;
+    animation: vegetaFight 1.4s ease-in-out infinite;
+    animation-delay: 0.2s;
+  }
+  @keyframes vegetaFight {
+    0%   { transform: translateX(0); }
+    25%  { transform: translateX(18px); }
+    50%  { transform: translateX(10px) translateY(-8px); }
+    75%  { transform: translateX(20px); }
+    100% { transform: translateX(0); }
+  }
+
+  /* Aura glow beneath fighters */
+  .saiyan-aura {
+    position: absolute; bottom: 0;
+    border-radius: 50%;
+    filter: blur(18px);
+    animation: auraPulse 1.4s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  .aura-black { left: 30px; width: 80px; height: 30px; background: rgba(150,0,200,0.35); }
+  .aura-vegeta { right: 30px; width: 80px; height: 30px; background: rgba(212,160,23,0.4); }
+  @keyframes auraPulse { from { transform: scaleX(0.8); opacity: 0.4; } to { transform: scaleX(1.2); opacity: 0.9; } }
+
+  /* ── CARD ── */
+  .card {
+    max-width: 540px; width: 100%;
+    background: linear-gradient(145deg, rgba(18,14,4,0.97), rgba(8,5,0,0.99));
+    border: 1px solid rgba(212,160,23,0.18);
+    border-radius: 2px; padding: 28px 36px;
+    position: relative;
+    animation: revealFade 1s ease both 1s; opacity: 0;
+  }
+  .card::before,.card::after { content:''; position:absolute; width:20px; height:20px; border-color:var(--gold); border-style:solid; }
+  .card::before { top:-1px; left:-1px; border-width:2px 0 0 2px; }
+  .card::after  { bottom:-1px; right:-1px; border-width:0 2px 2px 0; }
+  .c1,.c2 { position:absolute; width:20px; height:20px; border-color:var(--gold); border-style:solid; }
+  .c1 { top:-1px; right:-1px; border-width:2px 2px 0 0; }
+  .c2 { bottom:-1px; left:-1px; border-width:0 0 2px 2px; }
+  .card p { font-size:1.1rem; line-height:1.85; color:#9e7825; position:relative; z-index:1; }
+  .card p strong { color:var(--gold-light); font-weight:700; }
+
+  /* ── TAGLINE ── */
+  .tagline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.85rem; letter-spacing: 10px; color: var(--gold-dark);
+    animation: revealFade 1s ease both 1.3s; opacity: 0;
+  }
+
+  /* Dragon balls scattered decoration */
+  .db-balls {
+    position: fixed; inset: 0; pointer-events: none; z-index: 2;
+  }
+  .db-ball {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f5c842, #d4820a 55%, #8b4500 100%);
+    box-shadow: 0 0 12px rgba(212,160,23,0.3), inset 0 0 8px rgba(255,220,80,0.2);
+    animation: dbFloat var(--d) ease-in-out infinite alternate;
+    animation-delay: var(--dl);
+  }
+  @keyframes dbFloat {
+    from { transform: translateY(0) rotate(0deg); opacity: var(--o); }
+    to { transform: translateY(-15px) rotate(20deg); opacity: calc(var(--o) * 0.6); }
+  }
+  /* Stars on dragon balls */
+  .db-ball::after {
+    content: '';
+    position: absolute;
+    top: 30%; left: 28%;
+    width: 30%; height: 30%;
+    background: radial-gradient(circle, rgba(255,50,50,0.9) 40%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  /* Power level counter */
+  .power-counter {
+    position: fixed; top: 20px; right: 20px; z-index: 20;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.65rem; letter-spacing: 3px;
+    color: var(--gold-dark); text-align: right;
+    animation: revealFade 2s ease both 1.5s; opacity: 0;
+  }
+  .power-val {
+    font-size: 1.4rem; letter-spacing: 2px;
+    color: var(--gold); display: block;
+    text-shadow: 0 0 15px rgba(212,160,23,0.5);
+  }
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+<div class="scan"></div>
+<div class="stars" id="stars"></div>
+<div class="ki-wrap" id="kiWrap"></div>
+<div class="exp-wrap" id="expWrap"></div>
+<div class="db-balls" id="dbBalls"></div>
+<div class="ground"></div>
+
+<div class="power-counter">
+  POWER LEVEL<br>
+  <span class="power-val" id="powerVal">9,000</span>
+</div>
+
+<div class="main">
+
+  <p class="pre-label">Volkswagen &middot; Das Auto &middot; Desde 1937</p>
+
+  <div class="title-block">
+    <h1>FELIZ<br>ANIVERSARIO</h1>
+    <h2>V O L K S</h2>
+  </div>
+
+  <div class="divider">
+    <div class="dline"></div>
+    <div class="dromb sm"></div>
+    <div class="dromb"></div>
+    <div class="dromb sm"></div>
+    <div class="dline r"></div>
+  </div>
+
+  <!-- BATTLE SCENE -->
+  <div class="battle-scene">
+    <!-- Speed burst lines from center -->
+    <svg class="speed-burst" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+      <line x1="110" y1="110" x2="10"  y2="10"/>
+      <line x1="110" y1="110" x2="210" y2="10"/>
+      <line x1="110" y1="110" x2="10"  y2="210"/>
+      <line x1="110" y1="110" x2="210" y2="210"/>
+      <line x1="110" y1="110" x2="110" y2="0"/>
+      <line x1="110" y1="110" x2="110" y2="220"/>
+      <line x1="110" y1="110" x2="0"   y2="110"/>
+      <line x1="110" y1="110" x2="220" y2="110"/>
+      <line x1="110" y1="110" x2="40"  y2="0"/>
+      <line x1="110" y1="110" x2="180" y2="0"/>
+      <line x1="110" y1="110" x2="0"   y2="50"/>
+      <line x1="110" y1="110" x2="220" y2="50"/>
+    </svg>
+
+    <!-- Impact flash rings -->
+    <div class="impact-flash">
+      <div class="flash-ring"></div>
+      <div class="flash-ring"></div>
+      <div class="flash-ring"></div>
+    </div>
+
+    <!-- Aura glows -->
+    <div class="saiyan-aura aura-black"></div>
+    <div class="saiyan-aura aura-vegeta"></div>
+
+    <!-- GOKU BLACK SVG (right, faces left) -->
+    <div class="saiyan goku-black">
+      <svg width="100" height="180" viewBox="0 0 100 180" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="gkAura" cx="50%" cy="80%">
+            <stop offset="0%" stop-color="rgba(180,0,255,0.6)"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+          <filter id="gkGlow">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- Aura -->
+        <ellipse cx="50" cy="170" rx="40" ry="15" fill="url(#gkAura)" opacity="0.7"/>
+        <!-- Legs — fighting stance -->
+        <rect x="40" y="130" width="14" height="45" rx="6" fill="#111" transform="rotate(-8,47,130)"/>
+        <rect x="55" y="125" width="14" height="48" rx="6" fill="#111" transform="rotate(5,62,125)"/>
+        <!-- Boots -->
+        <rect x="37" y="162" width="18" height="10" rx="4" fill="#1a0a00" transform="rotate(-8,46,167)"/>
+        <rect x="53" y="160" width="18" height="10" rx="4" fill="#1a0a00" transform="rotate(5,62,165)"/>
+        <!-- Body / gi -->
+        <rect x="30" y="85" width="40" height="50" rx="8" fill="#0d0d0d" filter="url(#gkGlow)"/>
+        <!-- Belt -->
+        <rect x="28" y="125" width="44" height="8" rx="3" fill="#1a0500"/>
+        <!-- Rose ki arm extended forward -->
+        <rect x="-5" y="95" width="38" height="12" rx="6" fill="#111" transform="rotate(-20,17,101)"/>
+        <!-- Ki blast glow at fist -->
+        <circle cx="-2" cy="88" r="14" fill="rgba(200,0,100,0.25)" filter="url(#gkGlow)"/>
+        <circle cx="-2" cy="88" r="8" fill="rgba(220,50,130,0.5)"/>
+        <circle cx="-2" cy="88" r="4" fill="rgba(255,100,180,0.9)"/>
+        <!-- Back arm -->
+        <rect x="62" y="88" width="32" height="11" rx="5" fill="#0d0d0d" transform="rotate(30,78,94)"/>
+        <!-- Neck -->
+        <rect x="43" y="72" width="14" height="16" rx="5" fill="#b08060"/>
+        <!-- Head -->
+        <ellipse cx="50" cy="58" rx="22" ry="24" fill="#b08060"/>
+        <!-- Saiyan black hair — spiky, iconic DB style -->
+        <polygon points="50,10 40,35 46,30 36,48 44,40 38,55 48,42 42,60 50,50" fill="#0d0d0d"/>
+        <polygon points="50,8  60,35 54,30 64,48 56,40 62,55 52,42 58,60 50,50" fill="#0d0d0d"/>
+        <polygon points="50,6  50,38 44,25 42,44" fill="#0d0d0d"/>
+        <polygon points="50,6  50,38 56,25 58,44" fill="#111"/>
+        <!-- Eyes — rose/silver (Goku Black) -->
+        <ellipse cx="42" cy="56" rx="5" ry="5" fill="#eee"/>
+        <ellipse cx="58" cy="56" rx="5" ry="5" fill="#eee"/>
+        <ellipse cx="43" cy="57" rx="3" ry="3.5" fill="#c0392b"/>
+        <ellipse cx="59" cy="57" rx="3" ry="3.5" fill="#c0392b"/>
+        <ellipse cx="44" cy="57" rx="1.5" ry="2" fill="#000"/>
+        <ellipse cx="60" cy="57" rx="1.5" ry="2" fill="#000"/>
+        <!-- Scowl -->
+        <path d="M41 67 Q50 63 59 67" fill="none" stroke="#7a5040" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Rose earring -->
+        <circle cx="28" cy="60" r="3" fill="#d4006a" filter="url(#gkGlow)"/>
+        <!-- Potara earring detail -->
+        <ellipse cx="28" cy="60" rx="2" ry="3" fill="#f070b0" opacity="0.8"/>
+        <!-- Kanji on gi hint -->
+        <text x="50" y="115" text-anchor="middle" font-family="serif" font-size="11" fill="rgba(200,0,80,0.4)">悟</text>
+        <!-- Ki aura wisps -->
+        <path d="M15,130 Q8,110 20,95" fill="none" stroke="rgba(200,0,120,0.4)" stroke-width="2"/>
+        <path d="M80,120 Q88,100 75,88" fill="none" stroke="rgba(200,0,120,0.3)" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <!-- VEGETA SSB SVG (left, faces right) -->
+    <div class="saiyan vegeta">
+      <svg width="100" height="180" viewBox="0 0 100 180" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="vegAura" cx="50%" cy="80%">
+            <stop offset="0%" stop-color="rgba(212,160,23,0.6)"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+          <filter id="vegGlow">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- Aura -->
+        <ellipse cx="50" cy="170" rx="40" ry="15" fill="url(#vegAura)" opacity="0.7"/>
+        <!-- Legs — wide stance -->
+        <rect x="30" y="128" width="14" height="47" rx="6" fill="#111" transform="rotate(8,37,128)"/>
+        <rect x="50" y="124" width="14" height="50" rx="6" fill="#111" transform="rotate(-5,57,124)"/>
+        <!-- Boots -->
+        <rect x="26" y="160" width="18" height="10" rx="4" fill="#1a0a00" transform="rotate(8,35,165)"/>
+        <rect x="50" y="160" width="18" height="10" rx="4" fill="#1a0a00" transform="rotate(-5,59,165)"/>
+        <!-- Body / armor -->
+        <rect x="28" y="85" width="44" height="48" rx="8" fill="#0d0d0d"/>
+        <!-- Saiyan armor plates -->
+        <path d="M28,92 L40,88 L60,88 L72,92 L72,108 L60,112 L40,112 L28,108 Z" fill="#1a1a1a"/>
+        <rect x="30" y="86" width="40" height="4" rx="2" fill="#222"/>
+        <!-- Belt -->
+        <rect x="26" y="124" width="48" height="8" rx="3" fill="#1a0500"/>
+        <!-- Ki arm punch extended right -->
+        <rect x="68" y="92" width="40" height="12" rx="6" fill="#111" transform="rotate(15,88,98)"/>
+        <!-- Ki blast glow at fist -->
+        <circle cx="105" cy="87" r="16" fill="rgba(212,160,23,0.2)" filter="url(#vegGlow)"/>
+        <circle cx="105" cy="87" r="9" fill="rgba(212,160,23,0.55)"/>
+        <circle cx="105" cy="87" r="4.5" fill="rgba(245,208,96,0.95)"/>
+        <!-- Back arm guard -->
+        <rect x="22" y="90" width="14" height="10" rx="4" fill="#111" transform="rotate(-20,29,95)"/>
+        <!-- Neck -->
+        <rect x="42" y="72" width="16" height="16" rx="5" fill="#b08060"/>
+        <!-- Head -->
+        <ellipse cx="50" cy="58" rx="22" ry="24" fill="#b08060"/>
+        <!-- Vegeta iconic tall widow's peak hair — SSB blue tinted black -->
+        <polygon points="50,4  36,40 44,32 34,52 44,42 40,60 50,50" fill="#0a0a1a"/>
+        <polygon points="50,4  64,40 56,32 66,52 56,42 60,60 50,50" fill="#0a0a1a"/>
+        <polygon points="50,2  50,36 56,18 62,36 50,50" fill="#0d0d20"/>
+        <polygon points="50,2  50,36 44,18 38,36 50,50" fill="#0a0a18"/>
+        <!-- Forehead line (widow's peak) -->
+        <polygon points="50,34 44,52 56,52" fill="#0a0a1a"/>
+        <!-- Eyes — gold SSB -->
+        <ellipse cx="40" cy="56" rx="5.5" ry="5" fill="#eee"/>
+        <ellipse cx="60" cy="56" rx="5.5" ry="5" fill="#eee"/>
+        <ellipse cx="41" cy="57" rx="3.5" ry="3.5" fill="#b8860b"/>
+        <ellipse cx="61" cy="57" rx="3.5" ry="3.5" fill="#b8860b"/>
+        <ellipse cx="42" cy="57" rx="1.5" ry="2" fill="#000"/>
+        <ellipse cx="62" cy="57" rx="1.5" ry="2" fill="#000"/>
+        <!-- Battle scowl -->
+        <path d="M40 50 Q44 46 48 50" fill="none" stroke="#5a3020" stroke-width="1.5"/>
+        <path d="M52 50 Q56 46 60 50" fill="none" stroke="#5a3020" stroke-width="1.5"/>
+        <!-- Smirk -->
+        <path d="M42 67 Q50 72 58 67" fill="none" stroke="#7a5040" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Vegeta kanji -->
+        <text x="50" y="112" text-anchor="middle" font-family="serif" font-size="10" fill="rgba(212,160,23,0.35)">王</text>
+        <!-- Ki aura wisps SSB gold -->
+        <path d="M85,125 Q95,105 82,90" fill="none" stroke="rgba(212,160,23,0.45)" stroke-width="2"/>
+        <path d="M20,118 Q12,98 28,85" fill="none" stroke="rgba(212,160,23,0.3)" stroke-width="1.5"/>
+        <!-- Golden aura lines around body -->
+        <path d="M28,100 Q18,90 24,78" fill="none" stroke="rgba(212,160,23,0.25)" stroke-width="1"/>
+        <path d="M72,98 Q82,88 76,76" fill="none" stroke="rgba(212,160,23,0.2)" stroke-width="1"/>
+      </svg>
+    </div>
+
+  </div><!-- end battle-scene -->
+
+  <div class="card">
+    <div class="c1"></div><div class="c2"></div>
+    <p>
+      Hoje e dia de celebrar um <strong>verdadeiro guerreiro</strong>! Alguem que ja enfrentou batalhas,
+      superou desafios e nunca fugiu da luta. Que continue <strong>evoluindo a cada fase</strong>,
+      ficando mais forte a cada obstaculo e conquistando cada vitoria como um verdadeiro campeao.<br><br>
+      Que sua energia seja <strong>nivel maximo</strong>, que sua determinacao seja inabalavel
+      e que voce continue <strong>vencendo todas as lutas da vida</strong>.
+    </p>
+  </div>
+
+  <p class="tagline">O Poder de uma Lenda &middot; Das Auto</p>
+
+</div>
+
+<script>
+  // Stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 100; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*85}%;--d:${(Math.random()*3+1).toFixed(1)}s;--dl:${(Math.random()*3).toFixed(1)}s;--o:${(Math.random()*0.7+0.2).toFixed(2)};`;
+    starsEl.appendChild(s);
+  }
+
+  // Ki beams
+  const kiEl = document.getElementById('kiWrap');
+  const kiColors = ['var(--gold)', 'rgba(200,0,120,0.8)', 'rgba(212,160,23,0.6)'];
+  for (let i = 0; i < 18; i++) {
+    const b = document.createElement('div');
+    b.className = 'ki-beam';
+    b.style.cssText = `left:${Math.random()*100}%;height:${Math.random()*55+25}vh;--d:${(Math.random()*2+1).toFixed(1)}s;--dl:${(Math.random()*4).toFixed(1)}s;background:linear-gradient(to top,${kiColors[Math.floor(Math.random()*kiColors.length)]},transparent);`;
+    kiEl.appendChild(b);
+  }
+
+  // Explosion particles
+  const expEl = document.getElementById('expWrap');
+  const eColors = ['rgba(212,160,23,0.6)','rgba(200,0,80,0.5)','rgba(255,200,50,0.5)','rgba(180,0,200,0.4)'];
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'exp';
+    const sz = Math.random()*8+3;
+    const tx = (Math.random()-0.5)*120 + 'px';
+    const ty = (Math.random()-0.5)*120 + 'px';
+    p.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*80}%;background:${eColors[i%eColors.length]};--d:${(Math.random()*3+1.5).toFixed(1)}s;--dl:${(Math.random()*4).toFixed(1)}s;--o:${(Math.random()*0.5+0.2).toFixed(2)};--tx:${tx};--ty:${ty};`;
+    expEl.appendChild(p);
+  }
+
+  // Dragon Balls floating (7 balls)
+  const dbEl = document.getElementById('dbBalls');
+  const dbPositions = [
+    {t:8,l:5},{t:12,l:85},{t:18,l:70},{t:5,l:40},{t:22,l:15},{t:10,l:55},{t:28,l:92}
+  ];
+  dbPositions.forEach((pos, i) => {
+    const ball = document.createElement('div');
+    ball.className = 'db-ball';
+    const sz = Math.random()*16+18;
+    ball.style.cssText = `width:${sz}px;height:${sz}px;top:${pos.t}%;left:${pos.l}%;--d:${(Math.random()*2+2).toFixed(1)}s;--dl:${(i*0.3).toFixed(1)}s;--o:${(Math.random()*0.4+0.25).toFixed(2)};`;
+    dbEl.appendChild(ball);
+  });
+
+  // Power level counter animation
+  const powerEl = document.getElementById('powerVal');
+  const values = ['9,000','180,000','1,500,000','8 Mi','Over 9000!','450,000','2 Bilhoes','Infinito'];
+  let vi = 0;
+  setInterval(() => {
+    vi = (vi + 1) % values.length;
+    powerEl.textContent = values[vi];
+    powerEl.style.animation = 'none';
+    powerEl.offsetHeight;
+    powerEl.style.animation = 'revealFade 0.3s ease';
+  }, 2000);
+</script>
+</body>
+</html>
